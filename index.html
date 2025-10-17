@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday Minion Baby 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(180deg, #ffdee9, #b5fffc);
+      color: #333;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    h1 {
+      font-size: 2.5rem;
+      color: #ff5fa2;
+      margin-top: 40px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #444;
+      font-weight: 400;
+      margin-bottom: 30px;
+    }
+    .heart {
+      color: #ff5fa2;
+      animation: beat 1s infinite;
+    }
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.8);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      position: relative;
+      z-index: 1;
+    }
+    .message {
+      font-size: 1.1rem;
+      color: #444;
+      margin-top: 20px;
+      line-height: 1.6;
+    }
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 25px;
+    }
+    .count-box {
+      background: #ffe3ec;
+      padding: 15px 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .count-box h3 {
+      margin: 0;
+      font-size: 1.5rem;
+      color: #ff5fa2;
+    }
+    .count-box span {
+      font-size: 0.9rem;
+      color: #666;
+    }
+    footer {
+      margin-top: 40px;
+      color: #666;
+      font-size: 0.9rem;
+    }
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎂 Happy Birthday, <span class="heart">💖</span> Minion Baby <span class="heart">💖</span></h1>
+    <h2>From your forever, His Jaanu 💋</h2>
+
+    <div class="countdown">
+      <div class="count-box">
+        <h3 id="days">00</h3>
+        <span>Days</span>
+      </div>
+      <div class="count-box">
+        <h3 id="hours">00</h3>
+        <span>Hours</span>
+      </div>
+      <div class="count-box">
+        <h3 id="minutes">00</h3>
+        <span>Minutes</span>
+      </div>
+      <div class="count-box">
+        <h3 id="seconds">00</h3>
+        <span>Seconds</span>
+      </div>
+    </div>
+
+    <div class="message">
+      <p>
+        I couldn't do much for you my love, but trust me I want to give you so much of happiness.  
+        I love you so much — you make me wanna be a better person for you.  
+        You're the only one person who can make me smile with just one text.  
+        I love you so much, Iniyan. I really do.  
+        Happy Birthday, my love. 💖
+      </p>
+    </div>
+
+    <footer>Made with endless love by His Jaanu 💞</footer>
+  </div>
+
+  <!-- Confetti canvas -->
+  <canvas id="confetti"></canvas>
+
+  <script>
+    // Countdown timer setup
+    const birthday = new Date("2025-11-14T12:00:00").getTime();
+
+    const timer = setInterval(() => {
+      const now = new Date().getTime();
+      const diff = birthday - now;
+
+      if (diff <= 0) {
+        document.querySelector(".countdown").innerHTML = "<h2>🎉 It's your special day, Minion Baby! 🎉</h2>";
+        clearInterval(timer);
+        startConfetti();
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerText = days;
+      document.getElementById("hours").innerText = hours;
+      document.getElementById("minutes").innerText = minutes;
+      document.getElementById("seconds").innerText = seconds;
+    }, 1000);
+
+    // --- Confetti effect ---
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let confettiElements = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function ConfettiParticle() {
+      this.x = Math.random() * canvas.width;
+      this.y = Math.random() * canvas.height - canvas.height;
+      this.radius = Math.random() * 6 + 4;
+      this.color = hsl(${Math.random()*360}, 100%, 50%);
+      this.speed = Math.random() * 3 + 2;
+      this.tilt = Math.random() * 10 - 10;
+      this.tiltSpeed = Math.random() * 0.1 + 0.05;
+    }
+
+    function startConfetti() {
+      for(let i=0;i<150;i++){
+        confettiElements.push(new ConfettiParticle());
+      }
+      requestAnimationFrame(updateConfetti);
+    }
+
+    function updateConfetti() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      for(let i=0;i<confettiElements.length;i++){
+        const p = confettiElements[i];
+        p.y += p.speed;
+        p.tilt += p.tiltSpeed;
+        ctx.beginPath();
+        ctx.moveTo(p.x + p.tilt, p.y);
+        ctx.lineTo(p.x + p.tilt + p.radius / 2, p.y + p.radius);
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = p.radius;
+        ctx.stroke();
+        if(p.y > canvas.height) {
+          confettiElements[i] = new ConfettiParticle();
+        }
+      }
+      requestAnimationFrame(updateConfetti);
+    }
+  </script>
+</body>
+</html>
